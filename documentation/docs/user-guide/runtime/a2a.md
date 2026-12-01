@@ -266,6 +266,11 @@ agentcore configure -e my_a2a_server.py --protocol A2A
 * Configure with OAuth configuration as setup in the previous
   step
 
+For A2A runtimes, `agentcore configure` adds the `A2A-Version` and
+`A2A-Extensions` request headers to the request header allowlist, because
+AgentCore Runtime only forwards allowlisted headers to your container. Any
+headers you pass with `--request-header-allowlist` are kept.
+
 #### Deploy to AWS
 
 Deploy your agent:

@@ -30,6 +30,29 @@ from .models import ConfigureResult
 
 log = logging.getLogger(__name__)
 
+# Request headers defined by the A2A protocol (a2a-sdk: VERSION_HEADER, HTTP_EXTENSION_HEADER).
+A2A_REQUEST_HEADERS = ("A2A-Version", "A2A-Extensions")
+
+
+def _with_protocol_request_headers(
+    protocol: Optional[str], request_header_configuration: Optional[Dict[str, Any]]
+) -> Optional[Dict[str, Any]]:
+    """Add the A2A protocol headers to the request header allowlist of A2A runtimes.
+
+    AgentCore Runtime only forwards allowlisted request headers to the container, so without
+    these an A2A server never receives ``A2A-Version`` or ``A2A-Extensions``. Headers already
+    in the allowlist (compared case-insensitively) are kept as they are.
+    """
+    if (protocol or "").upper() != "A2A":
+        return request_header_configuration
+
+    config = dict(request_header_configuration or {})
+    allowlist = list(config.get("requestHeaderAllowlist") or [])
+    present = {header.lower() for header in allowlist}
+    allowlist.extend(header for header in A2A_REQUEST_HEADERS if header.lower() not in present)
+    config["requestHeaderAllowlist"] = allowlist
+    return config
+
 
 def get_relative_path(path: Path, base: Optional[Path] = None) -> str:
     """Convert path to relative format with OS-native separators.
@@ -530,6 +553,8 @@ def configure_bedrock_agentcore(
 
     if verbose:
         log.debug("Using entrypoint format: %s", entrypoint)
+
+    request_header_configuration = _with_protocol_request_headers(protocol, request_header_configuration)
 
     # Create new configuration
     ecr_auto_create_value = bool(auto_create_ecr and not ecr_repository)

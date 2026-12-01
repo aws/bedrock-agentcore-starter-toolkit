@@ -7,6 +7,7 @@ import pytest
 
 from bedrock_agentcore_starter_toolkit.operations.runtime.configure import (
     AGENT_NAME_ERROR,
+    _with_protocol_request_headers,
     configure_bedrock_agentcore,
     detect_entrypoint,
     get_relative_path,
@@ -2601,6 +2602,140 @@ class TestProtocolConfiguration:
 
         finally:
             os.chdir(original_cwd)
+
+    @pytest.mark.parametrize(
+        "protocol,request_header_configuration,expected",
+        [
+            ("A2A", None, ["A2A-Version", "A2A-Extensions"]),
+            ("a2a", None, ["A2A-Version", "A2A-Extensions"]),
+            ("A2A", {"requestHeaderAllowlist": ["Authorization"]}, ["Authorization", "A2A-Version", "A2A-Extensions"]),
+            ("A2A", {"requestHeaderAllowlist": ["a2a-version"]}, ["a2a-version", "A2A-Extensions"]),
+        ],
+    )
+    def test_configure_a2a_protocol_allowlists_a2a_headers(
+        self,
+        mock_bedrock_agentcore_app,
+        mock_boto3_clients,
+        mock_container_runtime,
+        tmp_path,
+        protocol,
+        request_header_configuration,
+        expected,
+    ):
+        """A2A runtimes only receive A2A-Version/A2A-Extensions if they are in the request header allowlist."""
+        agent_file = tmp_path / "test_agent.py"
+        agent_file.write_text("# test agent")
+
+        original_cwd = Path.cwd()
+        import os
+
+        os.chdir(tmp_path)
+
+        try:
+
+            class MockContainerRuntimeClass:
+                DEFAULT_RUNTIME = "auto"
+                DEFAULT_PLATFORM = "linux/arm64"
+
+                def __init__(self, *args, **kwargs):
+                    pass
+
+                def __new__(cls, *args, **kwargs):
+                    return mock_container_runtime
+
+            mock_config_manager = Mock()
+            mock_config_manager.prompt_memory_selection.return_value = ("CREATE_NEW", "STM_ONLY")
+
+            with (
+                patch(
+                    "bedrock_agentcore_starter_toolkit.operations.runtime.configure.ContainerRuntime",
+                    MockContainerRuntimeClass,
+                ),
+                patch(
+                    "bedrock_agentcore_starter_toolkit.operations.runtime.configure.ConfigurationManager",
+                    return_value=mock_config_manager,
+                ),
+            ):
+                result = configure_bedrock_agentcore(
+                    agent_name="test_agent",
+                    entrypoint_path=agent_file,
+                    execution_role="TestRole",
+                    protocol=protocol,
+                    request_header_configuration=request_header_configuration,
+                )
+
+                from bedrock_agentcore_starter_toolkit.utils.runtime.config import load_config
+
+                config = load_config(result.config_path)
+                agent_config = config.get_agent_config("test_agent")
+
+                assert agent_config.request_header_configuration == {"requestHeaderAllowlist": expected}
+
+        finally:
+            os.chdir(original_cwd)
+
+    def test_configure_without_a2a_protocol_leaves_request_headers_unset(
+        self, mock_bedrock_agentcore_app, mock_boto3_clients, mock_container_runtime, tmp_path
+    ):
+        """Only A2A runtimes get the A2A headers added to the allowlist."""
+        agent_file = tmp_path / "test_agent.py"
+        agent_file.write_text("# test agent")
+
+        original_cwd = Path.cwd()
+        import os
+
+        os.chdir(tmp_path)
+
+        try:
+
+            class MockContainerRuntimeClass:
+                DEFAULT_RUNTIME = "auto"
+                DEFAULT_PLATFORM = "linux/arm64"
+
+                def __init__(self, *args, **kwargs):
+                    pass
+
+                def __new__(cls, *args, **kwargs):
+                    return mock_container_runtime
+
+            mock_config_manager = Mock()
+            mock_config_manager.prompt_memory_selection.return_value = ("CREATE_NEW", "STM_ONLY")
+
+            with (
+                patch(
+                    "bedrock_agentcore_starter_toolkit.operations.runtime.configure.ContainerRuntime",
+                    MockContainerRuntimeClass,
+                ),
+                patch(
+                    "bedrock_agentcore_starter_toolkit.operations.runtime.configure.ConfigurationManager",
+                    return_value=mock_config_manager,
+                ),
+            ):
+                result = configure_bedrock_agentcore(
+                    agent_name="test_agent",
+                    entrypoint_path=agent_file,
+                    execution_role="TestRole",
+                    protocol="MCP",
+                )
+
+                from bedrock_agentcore_starter_toolkit.utils.runtime.config import load_config
+
+                config = load_config(result.config_path)
+                assert config.get_agent_config("test_agent").request_header_configuration is None
+
+        finally:
+            os.chdir(original_cwd)
+
+    def test_with_protocol_request_headers_keeps_other_settings_and_input(self):
+        """Other keys are preserved and the caller's configuration is not modified."""
+        original = {"requestHeaderAllowlist": ["Authorization"], "other": 1}
+
+        result = _with_protocol_request_headers("A2A", original)
+
+        assert result == {"requestHeaderAllowlist": ["Authorization", "A2A-Version", "A2A-Extensions"], "other": 1}
+        assert original == {"requestHeaderAllowlist": ["Authorization"], "other": 1}
+        assert _with_protocol_request_headers("HTTP", original) is original
+        assert _with_protocol_request_headers(None, None) is None
 
 
 class TestTypeScriptConfigure:

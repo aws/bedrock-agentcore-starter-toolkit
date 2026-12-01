@@ -13,6 +13,7 @@ from ...operations.runtime import (
     infer_agent_name,
     validate_agent_name,
 )
+from ...operations.runtime.configure import _with_protocol_request_headers
 from ...utils.aws import get_account_id
 from ...utils.runtime.config import load_config, load_config_if_exists
 from ...utils.runtime.entrypoint import detect_entrypoint_by_language, detect_language, detect_typescript_project
@@ -625,8 +626,9 @@ def configure_impl(
 
         # Prepare request headers info for summary
         headers_info = ""
-        if request_header_config:
-            headers = request_header_config.get("requestHeaderAllowlist", [])
+        summary_header_config = _with_protocol_request_headers(protocol, request_header_config)
+        if summary_header_config:
+            headers = summary_header_config.get("requestHeaderAllowlist", [])
             headers_info = f"Request Headers Allowlist: [dim]{len(headers)} headers configured[/dim]\n"
 
         network_info = "Public"
