@@ -37,18 +37,19 @@ def _all_command_paths():
 
 
 class TestRecommendationModule:
-    def test_text_contains_install_uninstall_and_import(self):
+    def test_text_contains_install_uninstall_and_create(self):
         text = recommendation.recommendation_text()
         assert recommendation.INSTALL_CMD in text
         assert recommendation.UNINSTALL_CMD in text
-        assert recommendation.IMPORT_CMD in text
+        assert "agentcore create" in text
+        assert "agentcore import" not in text
         assert recommendation.SUPPRESS_ENV_VAR in text
 
-    def test_text_leads_with_no_longer_supported_headline(self):
+    def test_text_names_only_the_starter_toolkit_as_deprecated(self):
         text = recommendation.recommendation_text()
-        assert "The Starter Toolkit CLI is no longer supported." in text
+        assert "DEPRECATED: Bedrock AgentCore Starter Toolkit." in text
         assert "Please use the AgentCore CLI (@aws/agentcore)" in text
-        assert "New Bedrock AgentCore features are only accessible in the AgentCore CLI." in text
+        assert "no longer supported" not in text
 
     def test_uninstall_command_targets_the_starter_toolkit(self):
         assert recommendation.UNINSTALL_CMD == "pip uninstall bedrock-agentcore-starter-toolkit"
@@ -90,7 +91,7 @@ def _flat(text: str) -> str:
 
 # Stable phrase from the banner headline; used as the presence sentinel so
 # wording tweaks elsewhere in the message don't break these tests.
-BANNER_SENTINEL = "no longer supported"
+BANNER_SENTINEL = "DEPRECATED: Bedrock AgentCore Starter Toolkit."
 
 
 class TestBannerAcrossCommands:

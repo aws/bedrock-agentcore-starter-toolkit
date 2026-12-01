@@ -1,6 +1,6 @@
 # Amazon Bedrock AgentCore
 
-Amazon Bedrock AgentCore is a comprehensive platform for deploying and operating highly effective AI agents securely at scale. The platform includes a Python SDK and Starter Toolkit that work together to help you build, deploy, and manage agent applications.
+Amazon Bedrock AgentCore is a platform for deploying and operating AI agents securely at scale.
 
 [![GitHub commit activity](https://img.shields.io/github/commit-activity/m/aws/bedrock-agentcore-sdk-python)](https://github.com/aws/bedrock-agentcore-sdk-python/graphs/commit-activity)
 [![License](https://img.shields.io/github/license/aws/bedrock-agentcore-sdk-python)](https://github.com/aws/bedrock-agentcore-sdk-python/blob/main/LICENSE)
@@ -9,8 +9,8 @@ Amazon Bedrock AgentCore is a comprehensive platform for deploying and operating
 <div style="display: flex; gap: 10px; margin: 20px 0;">
   <a href="https://github.com/aws/agentcore-cli" class="md-button md-button--primary">AgentCore CLI (Recommended)</a>
   <a href="https://github.com/aws/bedrock-agentcore-sdk-python" class="md-button">Python SDK</a>
-  <a href="https://github.com/aws/bedrock-agentcore-starter-toolkit" class="md-button">Starter Toolkit</a>
-  <a href="https://github.com/awslabs/amazon-bedrock-agentcore-samples" class="md-button">Samples</a>
+  <a href="https://github.com/aws/bedrock-agentcore-starter-toolkit" class="md-button">Starter Toolkit (deprecated)</a>
+  <a href="https://github.com/awslabs/agentcore-samples" class="md-button">Samples</a>
 </div>
 
 ## 🚀 From Local Development to Bedrock AgentCore
@@ -56,9 +56,11 @@ The SDK provides Python primitives for agent development with built-in support f
 - **Tools**: Built-in clients for code interpretation and browser automation
 - **Identity**: Secure authentication and access management
 
-### 🚀 Bedrock AgentCore Starter Toolkit
+### Bedrock AgentCore Starter Toolkit (deprecated)
 
-The Toolkit provides CLI tools and higher-level abstractions for:
+Use the [AgentCore CLI](https://github.com/aws/agentcore-cli) for new projects. Only the Starter Toolkit is deprecated, not the AgentCore service or SDK.
+
+The toolkit provides CLI tools and higher-level abstractions for:
 
 - **Deployment**: Deploy Python agents directly to AWS infrastructure (direct_code_deploy) or containerize for complex scenarios
 - **Import Agent**: Migrate existing Bedrock Agents to AgentCore with framework conversion
