@@ -1,7 +1,10 @@
 <div align="center">
   <h1>
-    Bedrock AgentCore Starter Toolkit
+    DEPRECATED: Bedrock AgentCore Starter Toolkit
   </h1>
+
+  <p><strong>Use the <a href="https://github.com/aws/agentcore-cli">AgentCore CLI</a> for new projects.</strong><br/>
+  Already using the toolkit? See the <a href="https://github.com/awslabs/agentcore-samples/blob/main/MIGRATION.md">migration guide</a>.</p>
 
   <div align="center">
     <a href="https://github.com/aws/bedrock-agentcore-starter-toolkit/graphs/commit-activity"><img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/m/aws/bedrock-agentcore-starter-toolkit"/></a>
@@ -25,7 +28,7 @@
 
 <br/>
 
-> **🚨 The Starter Toolkit CLI is no longer supported. Please use the AgentCore CLI.**
+> **The Starter Toolkit is deprecated. Its CLI is no longer supported.**
 >
 > The **[AgentCore CLI (`@aws/agentcore`)](https://github.com/aws/agentcore-cli)** is now the recommended way to create, develop, and deploy AI agents on Amazon Bedrock AgentCore. It supports a broader set of frameworks (Strands, LangGraph, LangChain, Google ADK, OpenAI Agents, and BYO), provides local development with hot reload, built-in evaluations, gateway management, and more.
 >
@@ -41,7 +44,7 @@
 >
 > **Migrating from this toolkit?** See the [Migration Guide](https://github.com/awslabs/amazon-bedrock-agentcore-samples/blob/main/MIGRATION.md) for step-by-step instructions, and the [Amazon Bedrock AgentCore Developer Guide](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) for AgentCore CLI documentation.
 >
-> This starter toolkit remains available for existing Python-based workflows but is no longer the recommended starting point.
+> This notice applies to the Starter Toolkit, not to Amazon Bedrock AgentCore or the [AgentCore Python SDK](https://github.com/aws/bedrock-agentcore-sdk-python).
 
 ## Overview
 Amazon Bedrock AgentCore enables you to deploy and operate highly effective agents securely, at scale using any framework and model. With Amazon Bedrock AgentCore, developers can accelerate AI agents into production with the scale, reliability, and security, critical to real-world deployment. AgentCore provides tools and capabilities to make agents more effective and capable, purpose-built infrastructure to securely scale agents, and controls to operate trustworthy agents. Amazon Bedrock AgentCore services are composable and work with popular open-source frameworks and any model, so you don’t have to choose between open-source flexibility and enterprise-grade security and reliability.
@@ -52,11 +55,7 @@ Amazon Bedrock AgentCore includes the following modular Services that you can us
 
 > **New projects should use the [AgentCore CLI](https://github.com/aws/agentcore-cli):** `npm install -g @aws/agentcore`
 
-If you prefer a Python-based workflow, you can still get started with this toolkit using `agentcore create`.
-
-Pick your favorite Agent SDK framework and model provider like Strands with Amazon Bedrock. You'll get a brand new project ready to be deployed onto AgentCore.
-
-**[Create Quick Start (Starter Toolkit)](https://aws.github.io/bedrock-agentcore-starter-toolkit/user-guide/create/quickstart.html)** · **[Create Quick Start (AgentCore CLI)](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)**
+Follow the [AgentCore CLI quick start](https://github.com/aws/agentcore-cli#readme) to create and deploy a new project.
 
 ## 🛠️ Amazon Bedrock AgentCore Runtime
 AgentCore Runtime is a secure, serverless runtime purpose-built for deploying and scaling dynamic AI agents and tools using any open-source framework including LangGraph, CrewAI, and Strands Agents, any protocol, and any model. Runtime was built to work for agentic workloads with industry-leading extended runtime support, fast cold starts, true session isolation, built-in identity, and support for multi-modal payloads. Developers can focus on innovation while Amazon Bedrock AgentCore Runtime handles infrastructure and security -- accelerating time-to-market
@@ -120,9 +119,9 @@ npm install -g @aws/agentcore
 
 See the [AgentCore CLI README](https://github.com/aws/agentcore-cli) and the [Amazon Bedrock AgentCore Developer Guide](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) for full usage.
 
-### Starter Toolkit (Python)
+### Deprecated Starter Toolkit (existing projects only)
 
-If you prefer a Python-based workflow:
+These installation commands are provided for maintaining an existing environment, not for starting a new project:
 
 ```bash
 # Install uv if you haven't already

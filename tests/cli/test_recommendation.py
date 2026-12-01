@@ -46,7 +46,7 @@ class TestRecommendationModule:
 
     def test_text_leads_with_no_longer_supported_headline(self):
         text = recommendation.recommendation_text()
-        assert "The Starter Toolkit CLI is no longer supported." in text
+        assert "DEPRECATED: The Starter Toolkit CLI is no longer supported." in text
         assert "Please use the AgentCore CLI (@aws/agentcore)" in text
         assert "New Bedrock AgentCore features are only accessible in the AgentCore CLI." in text
 

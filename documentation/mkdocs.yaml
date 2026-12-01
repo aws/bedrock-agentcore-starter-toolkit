@@ -1,5 +1,5 @@
-site_name: Amazon Bedrock AgentCore
-site_description: Documentation for Amazon Bedrock AgentCore, primitives for building and running AI agents
+site_name: 'DEPRECATED: Bedrock AgentCore Starter Toolkit'
+site_description: 'The Starter Toolkit is deprecated. Use the AgentCore CLI for new projects.'
 site_dir: site
 site_url: "https://aws.github.io/bedrock-agentcore-starter-toolkit"
 use_directory_urls: false

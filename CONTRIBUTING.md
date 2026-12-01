@@ -1,6 +1,6 @@
 # Contributing to Bedrock AgentCore CLI Starter Toolkit
 
-👋 Welcome! We're glad you're interested in the Bedrock AgentCore CLI Starter Toolkit.
+> **Deprecated:** Use the [AgentCore CLI](https://github.com/aws/agentcore-cli) for new projects. The guidelines below apply only to the Starter Toolkit.
 
 ## 🔒 Code Contribution Policy
 

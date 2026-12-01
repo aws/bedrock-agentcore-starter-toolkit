@@ -1,6 +1,6 @@
-# Amazon Bedrock AgentCore
+# DEPRECATED: Bedrock AgentCore Starter Toolkit
 
-Amazon Bedrock AgentCore is a comprehensive platform for deploying and operating highly effective AI agents securely at scale. The platform includes a Python SDK and Starter Toolkit that work together to help you build, deploy, and manage agent applications.
+Use the [AgentCore CLI](https://github.com/aws/agentcore-cli) for new projects. For existing toolkit projects, see the [migration guide](https://github.com/awslabs/agentcore-samples/blob/main/MIGRATION.md). This deprecation does not apply to the AgentCore service or Python SDK.
 
 [![GitHub commit activity](https://img.shields.io/github/commit-activity/m/aws/bedrock-agentcore-sdk-python)](https://github.com/aws/bedrock-agentcore-sdk-python/graphs/commit-activity)
 [![License](https://img.shields.io/github/license/aws/bedrock-agentcore-sdk-python)](https://github.com/aws/bedrock-agentcore-sdk-python/blob/main/LICENSE)
