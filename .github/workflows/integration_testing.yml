@@ -5,7 +5,7 @@ on:
     branches: [ main ]
     tags:
       - 'v*'
-  pull_request_target:  # Changed from pull_request
+  pull_request:
     branches: [ main ]
     types: [opened, synchronize, reopened]
 
@@ -14,6 +14,7 @@ permissions:
 
 jobs:
   authorization-check:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     permissions: read-all
     runs-on: ubuntu-latest
     outputs:
