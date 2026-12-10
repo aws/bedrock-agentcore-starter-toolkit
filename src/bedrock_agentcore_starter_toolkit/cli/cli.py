@@ -2,6 +2,7 @@
 
 import typer
 from rich.console import Console
+from typer.core import TyperGroup
 
 from ..cli.evaluation.commands import evaluation_app
 from ..cli.gateway.commands import (
@@ -27,21 +28,31 @@ from .runtime.commands import (
 )
 from .runtime.dev_command import dev
 
-app = typer.Typer(name="agentcore", help="BedrockAgentCore CLI", add_completion=False, rich_markup_mode="rich")
-
-# Setup centralized logging for CLI
-setup_toolkit_logging(mode="cli")
-
 _stderr_console = Console(stderr=True)
 
 
-@app.callback(invoke_without_command=True)
-def _deprecation_banner(ctx: typer.Context) -> None:
-    """Show deprecation warning before every command."""
-    if ctx.invoked_subcommand is None and not ctx.protected_args:
-        return
-    print_recommendation(_stderr_console)
+class _StarterToolkitGroup(TyperGroup):
+    """Identify this CLI even when top-level help or a usage error ends parsing."""
 
+    def make_context(self, info_name, args, parent=None, **extra):
+        """Print the full banner for commands and a short notice for the root invocation."""
+        if not extra.get("resilient_parsing"):
+            command_args = args[1:] if args[:1] == ["--"] else args
+            print_recommendation(_stderr_console, short=not command_args or command_args[0] not in self.commands)
+        return super().make_context(info_name, args, parent=parent, **extra)
+
+
+app = typer.Typer(
+    name="agentcore",
+    help="BedrockAgentCore CLI",
+    cls=_StarterToolkitGroup,
+    invoke_without_command=True,
+    add_completion=False,
+    rich_markup_mode="rich",
+)
+
+# Setup centralized logging for CLI
+setup_toolkit_logging(mode="cli")
 
 app.add_typer(create_app, name="create")
 create_app.command("import")(import_agent)
