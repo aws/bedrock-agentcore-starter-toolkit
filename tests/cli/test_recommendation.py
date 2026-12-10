@@ -150,7 +150,7 @@ class TestBannerAcrossCommands:
         else:
             assert shown.stdout == ""
         if error:
-            assert error in hidden.stderr
+            assert error in click.unstyle(hidden.stderr)
         else:
             assert hidden.stderr == ""
 
