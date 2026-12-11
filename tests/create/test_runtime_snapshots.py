@@ -59,6 +59,9 @@ def test_runtime_only_snapshots(sdk_provider, model_provider, tmp_path, monkeypa
 
     project_dir = tmp_path / "testProject"
     assert project_dir.exists()
+    readme = (project_dir / "README.md").read_text(encoding="utf-8")
+    assert "legacy Starter Toolkit CLI" in readme
+    assert "[AgentCore CLI](https://github.com/aws/agentcore-cli)" in readme
 
     # Snapshot the generated project structure
     result = snapshot_dir_tree(project_dir)
