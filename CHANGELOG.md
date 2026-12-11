@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.15] - 2026-12-11
+
+Final release. The Starter Toolkit is deprecated and archived. Use the AgentCore CLI (https://github.com/aws/agentcore-cli) and the AgentCore Python SDK.
+
 ## [0.3.14] - 2026-10-06
 
 ### Changes
